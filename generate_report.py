@@ -34,7 +34,7 @@ def generate_report():
     pdf = SentimentReport()
     pdf.add_page()
 
-    # Title Page Info (Updated with User Details)
+    # Title Page Info
     pdf.set_font('helvetica', 'B', 16)
     pdf.cell(0, 20, 'Sentiment Analysis Performance Comparison', align='C', new_x="LMARGIN", new_y="NEXT")
     pdf.ln(10)
@@ -83,8 +83,6 @@ def generate_report():
 
     # Results Table
     pdf.chapter_title('3. Results and Comparison')
-    
-    # Table Header
     pdf.set_font('helvetica', 'B', 10)
     col_width = 35
     pdf.cell(45, 10, 'Technique', border=1)
@@ -93,8 +91,6 @@ def generate_report():
     pdf.cell(col_width, 10, 'Recall', border=1)
     pdf.cell(col_width, 10, 'F1-Score', border=1)
     pdf.ln()
-
-    # Table Content
     pdf.set_font('helvetica', '', 10)
     for res in results:
         pdf.cell(45, 10, res['Technique'], border=1)
@@ -104,8 +100,6 @@ def generate_report():
         pdf.cell(col_width, 10, f"{res['F1-Score']:.4f}", border=1)
         pdf.ln()
 
-    pdf.ln(10)
-    
     # Screenshot Section
     if os.path.exists('project_screenshot.png'):
         pdf.add_page()
@@ -114,9 +108,21 @@ def generate_report():
         pdf.image('project_screenshot.png', x=10, w=190)
         pdf.ln(10)
 
+    # Code Download Section (NEW)
+    pdf.chapter_title('5. Code Access & Repository')
+    pdf.chapter_body(
+        "The complete source code for this project, including the sentiment analysis scripts and the "
+        "interactive Streamlit dashboard, is hosted on GitHub. You can access and download the code "
+        "via the following link:"
+    )
+    pdf.set_font('helvetica', 'BU', 11)
+    pdf.set_text_color(0, 0, 255)
+    pdf.cell(0, 10, "https://github.com/kashifullah2/nlp_assignment", border=0, link="https://github.com/kashifullah2/nlp_assignment", new_x="LMARGIN", new_y="NEXT")
+    pdf.set_text_color(0, 0, 0)
+    pdf.ln(10)
+
     # Conclusion
-    pdf.add_page()
-    pdf.chapter_title('5. Conclusion')
+    pdf.chapter_title('6. Conclusion')
     best_tech = max(results, key=lambda x: x['Accuracy'])
     pdf.chapter_body(
         f"Based on the experimental results, the {best_tech['Technique']} technique provided the "

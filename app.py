@@ -150,6 +150,9 @@ with st.sidebar:
         }
     )
     st.markdown("---")
+    st.markdown("### Source Code")
+    st.link_button("📂 Download from GitHub", "https://github.com/kashifullah2/nlp_assignment", use_container_width=True)
+    st.markdown("---")
     st.markdown('<div style="background: #dcfce720; border: 1px solid #22c55e; padding: 10px; border-radius: 8px; color: #22c55e !important;">Status: Operational</div>', unsafe_allow_html=True)
 
 # --- MAIN INTERFACE ---
