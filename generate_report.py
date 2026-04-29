@@ -1,6 +1,7 @@
 from fpdf import FPDF
 import json
 import datetime
+import os
 
 class SentimentReport(FPDF):
     def header(self):
@@ -33,13 +34,32 @@ def generate_report():
     pdf = SentimentReport()
     pdf.add_page()
 
-    # Title Page Info
-    pdf.set_font('helvetica', 'B', 14)
+    # Title Page Info (Updated with User Details)
+    pdf.set_font('helvetica', 'B', 16)
     pdf.cell(0, 20, 'Sentiment Analysis Performance Comparison', align='C', new_x="LMARGIN", new_y="NEXT")
-    pdf.set_font('helvetica', '', 12)
-    pdf.cell(0, 10, f'Date: {datetime.date.today()}', align='C', new_x="LMARGIN", new_y="NEXT")
-    pdf.cell(0, 10, 'Submitted to: AWKUM University - Dept. of Computer Science', align='C', new_x="LMARGIN", new_y="NEXT")
-    pdf.ln(20)
+    pdf.ln(10)
+    
+    pdf.set_font('helvetica', 'B', 12)
+    pdf.set_fill_color(240, 240, 240)
+    pdf.cell(0, 10, 'Student Information', fill=True, new_x="LMARGIN", new_y="NEXT")
+    pdf.set_font('helvetica', '', 11)
+    
+    details = [
+        ("Name", "Kashifullah"),
+        ("Roll No", "115"),
+        ("Assignment", "Natural Language Processing"),
+        ("Semester", "8th AI (B)"),
+        ("Date", str(datetime.date.today())),
+        ("University", "AWKUM University - Dept. of Computer Science")
+    ]
+    
+    for label, value in details:
+        pdf.set_font('helvetica', 'B', 11)
+        pdf.cell(40, 8, f"{label}:", border=0)
+        pdf.set_font('helvetica', '', 11)
+        pdf.cell(0, 8, value, border=0, new_x="LMARGIN", new_y="NEXT")
+    
+    pdf.ln(15)
 
     # Introduction
     pdf.chapter_title('1. Introduction')
@@ -86,8 +106,17 @@ def generate_report():
 
     pdf.ln(10)
     
+    # Screenshot Section
+    if os.path.exists('project_screenshot.png'):
+        pdf.add_page()
+        pdf.chapter_title('4. Interface Preview')
+        pdf.chapter_body("The following screenshot displays the implemented 'Sentira AI' platform dashboard:")
+        pdf.image('project_screenshot.png', x=10, w=190)
+        pdf.ln(10)
+
     # Conclusion
-    pdf.chapter_title('4. Conclusion')
+    pdf.add_page()
+    pdf.chapter_title('5. Conclusion')
     best_tech = max(results, key=lambda x: x['Accuracy'])
     pdf.chapter_body(
         f"Based on the experimental results, the {best_tech['Technique']} technique provided the "
