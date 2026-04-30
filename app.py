@@ -136,8 +136,8 @@ models_pro = load_models()
 
 # --- SIDEBAR ---
 with st.sidebar:
-    st.markdown('<h2 style="margin-bottom: 0;">Sentira <span style="color: #818cf8;">AI</span></h2>', unsafe_allow_html=True)
-    st.markdown("NLP Assignment Suite")
+    st.markdown('<h1 style="color: #4f46e5; margin-bottom: 0;">Sentira <span style="color: #818cf8;">AI</span></h1>', unsafe_allow_html=True)
+    st.markdown("Advanced NLP Analytics Suite")
     st.markdown("---")
     selected = option_menu(
         menu_title=None,
@@ -146,14 +146,15 @@ with st.sidebar:
         styles={
             "container": {"padding": "0!important", "background-color": "transparent"},
             "nav-link": {"color": "#475569", "font-size": "15px", "text-align": "left", "margin":"5px", "border-radius": "8px"},
-            "nav-link-selected": {"background-color": "#e2e8f0", "color": "#0f172a", "font-weight": "600"},
+            "nav-link-selected": {"background-color": "#4f46e5", "color": "#ffffff", "font-weight": "600"},
         }
     )
     st.markdown("---")
-    st.markdown("### Source Code")
-    st.link_button("📂 Download from GitHub", "https://github.com/kashifullah2/nlp_assignment", use_container_width=True)
+    st.markdown("### Project Assets")
+    st.link_button("📄 Download 6-Page Report", "file:///home/kashifullah/Downloads/nlp/Sentiment_Analysis_Report.pdf", use_container_width=True)
+    st.link_button("📂 GitHub Repository", "https://github.com/kashifullah2/nlp_assignment", use_container_width=True)
     st.markdown("---")
-    st.markdown('<div style="background: #dcfce720; border: 1px solid #22c55e; padding: 10px; border-radius: 8px; color: #22c55e !important;">Status: Operational</div>', unsafe_allow_html=True)
+    st.markdown('<div style="background: #dcfce7; border: 1px solid #22c55e; padding: 12px; border-radius: 8px; color: #166534 !important; font-weight: 600; text-align: center;">System Status: Operational</div>', unsafe_allow_html=True)
 
 # --- MAIN INTERFACE ---
 if selected == "Analytics":

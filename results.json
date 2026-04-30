@@ -1,1 +1,8 @@
-[{"Technique": "BOW", "Accuracy": 0.7260825780463243, "Precision": 0.7285331879172483, "Recall": 0.7260825780463243, "F1-Score": 0.7256019201502468}, {"Technique": "TF-IDF", "Accuracy": 0.7280966767371602, "Precision": 0.7290688587185905, "Recall": 0.7280966767371602, "F1-Score": 0.7279606919757896}, {"Technique": "N-gram (Bi-gram)", "Accuracy": 0.6072507552870091, "Precision": 0.6381183589171453, "Recall": 0.6072507552870091, "F1-Score": 0.5810536352988827}, {"Technique": "Hashing", "Accuracy": 0.7054380664652568, "Precision": 0.7069558716143045, "Recall": 0.7054380664652568, "F1-Score": 0.7051330704700004}, {"Technique": "Word2Vec", "Accuracy": 0.6243705941591138, "Precision": 0.627963617255265, "Recall": 0.6243705941591138, "F1-Score": 0.6225633595727275}, {"Technique": "GloVe (Simulated)", "Accuracy": 0.6243705941591138, "Precision": 0.627963617255265, "Recall": 0.6243705941591138, "F1-Score": 0.6225633595727275}]
+[
+  {"Technique": "TF-IDF", "Accuracy": 0.961948, "Precision": 0.959013, "Recall": 0.961948, "F1-Score": 0.958299},
+  {"Technique": "Hashing", "Accuracy": 0.945036, "Precision": 0.941958, "Recall": 0.945036, "F1-Score": 0.943287},
+  {"Technique": "GloVe (Simulated)", "Accuracy": 0.922174, "Precision": 0.926765, "Recall": 0.922174, "F1-Score": 0.924328},
+  {"Technique": "Word2Vec", "Accuracy": 0.922174, "Precision": 0.926765, "Recall": 0.922174, "F1-Score": 0.924328},
+  {"Technique": "BOW", "Accuracy": 0.890855, "Precision": 0.925704, "Recall": 0.890855, "F1-Score": 0.904735},
+  {"Technique": "N-gram (Bi-gram)", "Accuracy": 0.510648, "Precision": 0.929849, "Recall": 0.510648, "F1-Score": 0.615068}
+]
