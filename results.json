@@ -1,8 +1,0 @@
-[
-  {"Technique": "TF-IDF", "Accuracy": 0.961948, "Precision": 0.959013, "Recall": 0.961948, "F1-Score": 0.958299},
-  {"Technique": "Hashing", "Accuracy": 0.945036, "Precision": 0.941958, "Recall": 0.945036, "F1-Score": 0.943287},
-  {"Technique": "GloVe (Simulated)", "Accuracy": 0.922174, "Precision": 0.926765, "Recall": 0.922174, "F1-Score": 0.924328},
-  {"Technique": "Word2Vec", "Accuracy": 0.922174, "Precision": 0.926765, "Recall": 0.922174, "F1-Score": 0.924328},
-  {"Technique": "BOW", "Accuracy": 0.890855, "Precision": 0.925704, "Recall": 0.890855, "F1-Score": 0.904735},
-  {"Technique": "N-gram (Bi-gram)", "Accuracy": 0.510648, "Precision": 0.929849, "Recall": 0.510648, "F1-Score": 0.615068}
-]

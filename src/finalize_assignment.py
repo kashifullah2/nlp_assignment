@@ -104,7 +104,7 @@ X_w = np.array([get_vec(t.split()) for t in X])
 results.append(evaluate("Word2Vec", X_w, y))
 results.append(evaluate("GloVe (Simulated)", X_w, y))
 
-with open('results.json', 'w') as f:
+with open('results/results.json', 'w') as f:
     json.dump(results, f)
 
 print("Results updated based on real Twitter dataset.")
