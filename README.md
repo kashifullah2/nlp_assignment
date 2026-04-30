@@ -50,6 +50,3 @@ The system analyzes Twitter data using six different vectorization methods and c
 The system achieved a peak accuracy of **96.19%** using the **TF-IDF** vectorization technique.
 
 ---
-**Developer:** Kashifullah (Roll No: 115)  
-**University:** AWKUM University - Dept. of Computer Science  
-**Date:** April 2026
